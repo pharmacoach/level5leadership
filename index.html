@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Level 5 Leadership Development Journey</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+        
+        .progress-bar {
+            background-color: rgba(255,255,255,0.2);
+            height: 8px;
+            border-radius: 4px;
+            margin-top: 30px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background-color: #27ae60;
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 4px;
+        }
+        
+        .progress-text {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .intro {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .intro p {
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+        
+        .intro p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .intro strong {
+            font-weight: 700;
+        }
+        
+        .practice-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .practice-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            border-color: #3498db;
+        }
+        
+        .practice-card.completed {
+            border-color: #27ae60;
+            background-color: #f0f9f4;
+        }
+        
+        .practice-header {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .practice-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+        
+        .practice-card.completed .practice-number {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+        }
+        
+        .practice-title {
+            flex: 1;
+        }
+        
+        .practice-title h2 {
+            font-size: 1.6em;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .practice-actions {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .action-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .action-item:hover {
+            background-color: #e9ecef;
+        }
+        
+        .action-item input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+            margin-right: 15px;
+            margin-top: 2px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        
+        .action-item label {
+            cursor: pointer;
+            font-size: 1.05em;
+            line-height: 1.6;
+        }
+        
+        .action-item.checked label {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+        
+        .emphasis {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            padding: 30px;
+            border-radius: 12px;
+            margin: 40px 0;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .emphasis p {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+        
+        .reset-button {
+            display: block;
+            margin: 30px auto;
+            padding: 15px 40px;
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .reset-button:hover {
+            background-color: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        
+        .footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .footer h3 {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+        }
+        
+        .footer p {
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .footer a {
+            color: #3498db;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer a:hover {
+            color: #5dade2;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .practice-card {
+                padding: 20px;
+            }
+            
+            .practice-header {
+                flex-direction: column;
+            }
+            
+            .practice-number {
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Your Level 5 Leadership Journey</h1>
+            <p class="subtitle">Track your progress toward humble, enduring greatness</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText">0% Complete (0 of 15 actions)</div>
+        </div>
+        
+        <div class="content">
+            <div class="intro">
+                <p><strong>You cannot skip levels.</strong> A highly capable individual (Level 1) cannot jump straight to Level 5 executive. Collins is clear: fully developed Level 5 leaders embody all five layers of the pyramid.</p>
+                <p><strong>But you can develop the characteristics.</strong> Here's your roadmap:</p>
+            </div>
+            
+            <div class="practice-card" data-practice="1">
+                <div class="practice-header">
+                    <div class="practice-number">1</div>
+                    <div class="practice-title">
+                        <h2>Window and Mirror Habit</h2>
+                    </div>
+                </div>
+                <ul class="practice-actions">
+                    <li class="action-item">
+                        <input type="checkbox" id="action-1-1">
+                        <label for="action-1-1">When something goes well this week, publicly credit 3 specific people by name and describe exactly what they did</label>
+                    </li>
+                    <li class="action-item">
+                        <input type="checkbox" id="action-1-2">
+                        <label for="action-1-2">Write down 3 things I could have done differently in last week's setback BEFORE discussing external factors with anyone</label>
+                    </li>
+                    <li class="action-item">
+                        <input type="checkbox" id="action-1-3">
+                        <label for="action-1-3">Practice saying "We succeeded because of..." instead of "I achieved..." at least 5 times this week</label>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="practice-card" data-practice="2">
+                <div class="practice-header">
+                    <div class="practice-number">2</div>
+                    <div class="practice-title">
+                        <h2>Language Audit</h2>
+                    </div>
+                </div>
+                <ul class="practice-actions">
+                    <li class="action-item">
+                        <input type="checkbox" id="action-2-1">
+                        <label for="action-2-1">Record myself in 3 meetings this week and count every time I say "I" vs "we" - aim for 3:1 ratio minimum</label>
+                    </li>
+                    <li class="action-item">
+                        <input type="checkbox" id="action-2-2">
+                        <label for="action-2-2">Catch myself using "I decided" and immediately rephrase to "the team concluded" or "we determined" - do this 10 times</label>
+                    </li>
+                    <li class="action-item">
+                        <input type="checkbox" id="action-2-3">
+                        <label for="action-2-3">Ask a trusted colleague to signal me (privately agreed gesture) every time I take credit in meetings for one week</label>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="practice-card" data-practice="3">
+                <div class="practice-header">
+                    <div class="practice-number">3</div>
+                    <div class="practice-title">
+                        <h2>Brutal Feedback</h2>
+                    </div>
+                </div>
+                <ul class="practice-actions">
+                    <li class="action-item">
+                        <input type="checkbox" id="action-3-1">
+                        <label for="action-3-1">Schedule 15-min coffee chats with 3 colleagues and ask: "What's one thing I do that suggests I'm more focused on my success than the organisation's?"</label>
+                    </li>
+                    <li class="action-item">
+                        <input type="checkbox" id="action-3-2">
+                        <label for="action-3-2">Listen to their answers without defending or explaining - just say "Thank you, that's helpful" and write down what they said</label>
+                    </li>
+                    <li class="action-item">
+                        <input type="checkbox" id="action-3-3">
+                        <label for="action-3-3">Review the feedback and identify the one behaviour I'll change this month - write it down and share it with my team</label>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="practice-card" data-practice="4">
+                <div class="practice-header">
+                    <div class="practice-number">4</div>
+                    <div class="practice-title">
+                        <h2>Build My Successor</h2>
+                    </div>
+                </div>
+                <ul class="practice-actions">
+                    <li class="action-item">
+                        <input type="checkbox" id="action-4-1">
+                        <label for="action-4-1">Identify the person on my team who could replace me and schedule monthly development sessions with them starting this quarter</label>
+                    </li>
+                    <li class="action-item">
+                        <input type="checkbox" id="action-4-2">
+                        <label for="action-4-2">Delegate one strategic decision to them this month that I'd normally make myself - give them full authority and credit for the outcome</label>
+                    </li>
+                    <li class="action-item">
+                        <input type="checkbox" id="action-4-3">
+                        <label for="action-4-3">Create a written development plan showing how they'll be MORE capable than me in 18 months - share it with them and my manager</label>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="practice-card" data-practice="5">
+                <div class="practice-header">
+                    <div class="practice-number">5</div>
+                    <div class="practice-title">
+                        <h2>Productive Discomfort</h2>
+                    </div>
+                </div>
+                <ul class="practice-actions">
+                    <li class="action-item">
+                        <input type="checkbox" id="action-5-1">
+                        <label for="action-5-1">When I feel the urge to highlight my contribution in meetings, count to 5 before speaking - then ask someone else to share their perspective first</label>
+                    </li>
+                    <li class="action-item">
+                        <input type="checkbox" id="action-5-2">
+                        <label for="action-5-2">When someone criticises my work or decision, pause for 10 seconds before responding - write down my defensive reaction but don't say it</label>
+                    </li>
+                    <li class="action-item">
+                        <input type="checkbox" id="action-5-3">
+                        <label for="action-5-3">Keep a daily log this week: note every time I felt defensive or wanted credit - mark it as "growth moment" and reflect on why</label>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="emphasis">
+                <p>Most of us are Level 4. That's not failure. It's reality. The question is whether you're willing to see reality clearly enough to grow.</p>
+            </div>
+            
+            <button class="reset-button" id="resetButton">Reset Progress</button>
+        </div>
+        
+        <div class="footer">
+            <h3>The Pharma Coach</h3>
+            <p><a href="http://www.thepharmacoach.co">www.thepharmacoach.co</a></p>
+            <p><a href="mailto:Ben@thepharmacoach.co">Ben@thepharmacoach.co</a></p>
+            <p>LinkedIn: Ben Woollard</p>
+        </div>
+    </div>
+    
+    <script>
+        // Load saved progress from localStorage
+        function loadProgress() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(checkbox => {
+                const saved = localStorage.getItem(checkbox.id);
+                if (saved === 'true') {
+                    checkbox.checked = true;
+                    checkbox.parentElement.classList.add('checked');
+                }
+            });
+            updateProgress();
+        }
+        
+        // Save progress to localStorage
+        function saveProgress(checkboxId, isChecked) {
+            localStorage.setItem(checkboxId, isChecked);
+        }
+        
+        // Update progress bar
+        function updateProgress() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            const total = checkboxes.length;
+            const checked = Array.from(checkboxes).filter(cb => cb.checked).length;
+            const percentage = (checked / total) * 100;
+            
+            document.getElementById('progressFill').style.width = percentage + '%';
+            document.getElementById('progressText').textContent = 
+                `${Math.round(percentage)}% Complete (${checked} of ${total} actions)`;
+            
+            // Update practice card completion
+            const practices = document.querySelectorAll('.practice-card');
+            practices.forEach(practice => {
+                const practiceCheckboxes = practice.querySelectorAll('input[type="checkbox"]');
+                const allChecked = Array.from(practiceCheckboxes).every(cb => cb.checked);
+                if (allChecked) {
+                    practice.classList.add('completed');
+                } else {
+                    practice.classList.remove('completed');
+                }
+            });
+        }
+        
+        // Add event listeners to all checkboxes
+        document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                if (this.checked) {
+                    this.parentElement.classList.add('checked');
+                } else {
+                    this.parentElement.classList.remove('checked');
+                }
+                saveProgress(this.id, this.checked);
+                updateProgress();
+            });
+        });
+        
+        // Reset button
+        document.getElementById('resetButton').addEventListener('click', function() {
+            if (confirm('Are you sure you want to reset all progress? This cannot be undone.')) {
+                localStorage.clear();
+                location.reload();
+            }
+        });
+        
+        // Load progress on page load
+        loadProgress();
+    </script>
+</body>
+</html>
